@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =====================================================================
+# Projeto: Dataset de Pré-Treino Saúde (1B PT-BR)
+# =====================================================================
+
+# Dados brutos, extraídos, filtrados e shards tokenizados (arquivos pesados)
+dados/
+
+# Rascunhos, anotações pessoais e arquivos de estudo (mantidos apenas localmente)
+PARTE1_DECISOES.md
+ideia.txt
+rascunho.txt
+ROTEIRO_APRESENTACAO.md
+*.pptx

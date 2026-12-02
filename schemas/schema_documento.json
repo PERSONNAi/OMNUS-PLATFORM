@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocumentoDatasetSaude",
+  "description": "Esquema padrão de metadados por documento para o pipeline de pré-treino do modelo 1B de Saúde (compatível com Hugging Face Datatrove).",
+  "type": "object",
+  "required": [
+    "id",
+    "text",
+    "source",
+    "license",
+    "lang",
+    "domain_type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identificador único e determinístico do documento (ex: 'ms_pcdt:asma_2025:0001', 'anvisa_bula:paracetamol:0042')."
+    },
+    "text": {
+      "type": "string",
+      "description": "Texto completo extraído e normalizado (ftfy)."
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "anvisa_bulas",
+        "ms_pcdt",
+        "conitec_relatorios",
+        "datasus_sigtap",
+        "oms_diretrizes",
+        "fiocruz_scielo",
+        "pubmed_pmc_oa",
+        "fineweb2_pt",
+        "finepdfs_pt",
+        "wikipedia_pt",
+        "common_corpus_pt",
+        "fineweb_edu_en",
+        "stack_edu",
+        "finemath",
+        "finetranslations"
+      ],
+      "description": "Identificador canônico da fonte do inventário."
+    },
+    "url": {
+      "type": "string",
+      "description": "URL original, DOI ou URI oficial de proveniência."
+    },
+    "dump": {
+      "type": "string",
+      "description": "Data da coleta ou identificação do dump (ex: '2026-11')."
+    },
+    "license": {
+      "type": "string",
+      "enum": [
+        "Dados-Abertos-Gov-BR",
+        "CC0-1.0",
+        "Public-Domain",
+        "CC-BY-4.0",
+        "CC-BY-3.0",
+        "CC-BY-SA-4.0",
+        "ODC-By-1.0",
+        "MIT",
+        "Apache-2.0",
+        "BSD"
+      ],
+      "description": "Licença verificada compatível com uso comercial."
+    },
+    "lang": {
+      "type": "string",
+      "description": "Código de idioma e escrita GlotLID (ex: 'por_Latn', 'eng_Latn')."
+    },
+    "lang_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confiança do identificador de idioma."
+    },
+    "secondary_lang": {
+      "type": "string",
+      "description": "Segundo idioma mais provável (útil para artigos médicos com abstract em inglês)."
+    },
+    "domain_type": {
+      "type": "string",
+      "enum": [
+        "saude_ouro_pt",
+        "saude_web_pt",
+        "saude_en",
+        "geral_pt",
+        "codigo_mat",
+        "paralelo"
+      ],
+      "description": "Eixo da mistura ao qual o documento pertence."
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Nota geral de qualidade textual."
+    },
+    "edu_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Nota do classificador de valor educacional/científico."
+    },
+    "medical_density_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Nota de densidade de relações clínicas (doença <-> sintoma <-> exame <-> medicamento)."
+    },
+    "minhash_cluster_size": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Tamanho do grupo de quase-cópias na deduplicação MinHash (para rehydration)."
+    },
+    "n_tokens": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Número de tokens calculado com o tokenizador BPE do projeto."
+    },
+    "medical_metadata": {
+      "type": "object",
+      "description": "Metadados estruturados de saúde para rastrear a cobertura de relações clínicas.",
+      "properties": {
+        "doc_subtype": {
+          "type": "string",
+          "enum": [
+            "bula_profissional",
+            "bula_paciente",
+            "pcdt_diretriz",
+            "relatorio_conitec",
+            "ficha_sigtap_datasus",
+            "artigo_cientifico",
+            "enciclopedia_saude",
+            "web_saude",
+            "outro"
+          ]
+        },
+        "cid_codes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Códigos CID-10 ou CID-11 abordados no documento (ex: ['E11', 'I10'])."
+        },
+        "active_ingredients": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Princípios ativos (DCB) mencionados (ex: ['cloridrato de metformina'])."
+        },
+        "clinical_sections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "doenca_definicao",
+              "sintomas_quadro_clinico",
+              "criterios_diagnosticos",
+              "exames_clinicos_laboratoriais",
+              "tratamento_conduta",
+              "medicamento_mecanismo_acao",
+              "indicacoes",
+              "contraindicacoes",
+              "efeitos_adversos",
+              "interacoes_medicamentosas",
+              "epidemiologia"
+            ]
+          },
+          "description": "Quais dimensões clínicas estão presentes neste documento."
+        }
+      }
+    }
+  }
+}
