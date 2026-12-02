@@ -52,7 +52,26 @@ Construir uma base de conhecimento estruturada, auditável e 100% compatível co
 
 ## Como Executar a Coleta e Extração
 
-1. Crie e ative um ambiente virtual Python (3.10+) ou abra o notebook no **Google Colab**:
+### Opção A — Google Colab (Recomendado para o Grupo · Salva no Google Drive Compartilhado)
+
+Os dados brutos e extraídos do núcleo de saúde são centralizados na pasta compartilhada **`OMNUS`** no Google Drive:
+- **Pasta compartilhada:** [Google Drive — OMNUS](https://drive.google.com/drive/folders/1KSCVnxpjc1krsWCh9isSFfTuhzg3cPHI?usp=drive_link)
+
+#### Passo obrigatório para integrantes convidados do grupo (fazer 1 vez)
+No Google Colab, pastas em *"Compartilhados comigo"* não aparecem automaticamente em `/content/drive/MyDrive/`. Para que o notebook grave diretamente na pasta compartilhada do grupo sem alterar o código:
+
+1. Abra o link da pasta compartilhada acima no seu Google Drive.
+2. Clique com o botão direito na pasta **`OMNUS`** ➔ **Organizar** ➔ **Adicionar atalho ao Google Drive**.
+3. Escolha **Meu Drive** (na raiz) e confirme.
+4. Abra o notebook `pipeline_coleta_saude.ipynb` no **Google Colab** e execute a Célula 1: ele montará o Drive automaticamente e salvará tudo em `/content/drive/MyDrive/OMNUS/dados/`.
+
+#### Boas práticas de colaboração no Drive
+- **Evite conflito de gravação (1 responsável por fonte):** como o Google Drive não faz *merge* de arquivos, cada integrante deve atuar em sua própria subpasta/arquivo (ex.: `ms_pcdt/`, `anvisa_bulas/`, `conitec_relatorios/`, `fiocruz_scielo/`).
+- **Código no GitHub, Dados no Drive / HF:** trabalhe sempre em uma branch própria no Git (`git checkout -b seu-nome`) e abra Pull Request para a `main`. Para a escala completa de 20B tokens (`04_mistura` e `05_tokenizado`), os datasets consolidados serão migrados para o **Hugging Face Hub**.
+
+### Opção B — Execução Local (VS Code / Jupyter)
+
+1. Crie e ative um ambiente virtual Python (3.10+):
    ```bash
    python -m venv .venv
    # Windows (PowerShell):
