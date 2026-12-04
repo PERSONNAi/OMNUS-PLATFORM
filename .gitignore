@@ -235,3 +235,62 @@ ideia.txt
 rascunho.txt
 ROTEIRO_APRESENTACAO.md
 *.pptx
+
+# =====================================================================
+# OMNUS-PLATFORM — regras adicionais (Node / Vite / proteção de dados)
+# =====================================================================
+
+# Node / Vite
+node_modules/
+*.tsbuildinfo
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variáveis de ambiente (manter apenas exemplos)
+.env.*
+!.env.example
+
+# Dados: nunca versionar dados brutos ou processados (ficam no Google Drive)
+/data/
+datasets/
+*.bin
+*.bin.partial
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.jsonl
+*.csv
+!schemas/**/*.jsonl
+!tests/fixtures/**/*.synthetic.*
+
+# Artefatos de execuções reais importados localmente
+data_manifest.json
+train_meta.json
+val_meta.json
+tokenizer.json
+
+# Pesos e checkpoints de modelos
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+checkpoints/
+models/
+
+# Credenciais
+*.pem
+*.key
+credentials*.json
+service-account*.json
+client_secret*.json
+
+# Editores e sistema
+.DS_Store
+Thumbs.db

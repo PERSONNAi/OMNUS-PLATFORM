@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Identidade visual OMNUS · QUINTAESSÊNCIA
+ * Estritamente monocromática (preto, branco e escalas de cinza).
+ * Zero cores cromáticas; diferenciação semântica via tipografia, peso e traçado (sólido / tracejado / pontilhado).
+ */
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f4f4f4;
+  --ink: #0a0a0a;
+  --ink-muted: #525252;
+  --ink-subtle: #737373;
+  --border: #e5e5e5;
+  --border-strong: #171717;
+  --grid-line: rgba(10, 10, 10, 0.045);
+  --accent-bg: #0a0a0a;
+  --accent-ink: #ffffff;
+}
+
+.dark {
+  --bg: #050505;
+  --surface: #0c0c0c;
+  --surface-2: #141414;
+  --ink: #f5f5f5;
+  --ink-muted: #a3a3a3;
+  --ink-subtle: #737373;
+  --border: #262626;
+  --border-strong: #d4d4d4;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --accent-bg: #ffffff;
+  --accent-ink: #050505;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-editorial {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+.font-mono-tech {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Estilos de borda por proveniência */
+.prov-measured {
+  border-style: solid;
+  border-color: var(--border-strong);
+}
+
+.prov-planned {
+  border-style: dashed;
+  border-color: var(--ink-subtle);
+}
+
+.prov-derived {
+  border-style: dotted;
+  border-color: var(--ink-muted);
+}
+
+.prov-absent {
+  border-style: solid;
+  border-color: var(--border);
+}

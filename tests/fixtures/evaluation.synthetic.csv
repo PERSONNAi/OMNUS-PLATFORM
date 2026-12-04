@@ -1,0 +1,3 @@
+benchmark,metric,value,split,step,notes
+Revalida,accuracy,0.42,test,4884,Fixture sintética apenas para teste
+PubMedQA,f1,0.51,test,4884,Fixture sintética apenas para teste

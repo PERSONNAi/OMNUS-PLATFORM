@@ -1,0 +1,11 @@
+{
+  "dataset": "HuggingFaceFW/fineweb-2",
+  "subset": "por_Latn",
+  "only_br": true,
+  "train_tokens": 20000000,
+  "val_tokens": 200000,
+  "tokenizer_docs": 10000,
+  "vocab": 32000,
+  "seed": 42,
+  "revision": "0123456789abcdef0123456789abcdef01234567"
+}
