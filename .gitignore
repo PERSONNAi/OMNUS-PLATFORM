@@ -229,6 +229,9 @@ __marimo__/
 # Dados brutos, extraídos, filtrados e shards tokenizados (arquivos pesados)
 dados/
 
+# Planos locais de coleta por fonte de dados
+plan/
+
 # Rascunhos, anotações pessoais e arquivos de estudo (mantidos apenas localmente)
 PARTE1_DECISOES.md
 ideia.txt
