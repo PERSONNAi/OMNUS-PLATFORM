@@ -92,3 +92,30 @@ No Google Colab, pastas em *"Compartilhados comigo"* não aparecem automaticamen
 - **Licenciamento:** Nenhuma fonte com cláusula Não-Comercial (`CC BY-NC`) entra no corpus.
 - **LGPD:** Nenhum prontuário individual é utilizado; dados do DATASUS são estritamente normativos ou agregados, com camada de anonimização de PII/PHI.
 - **Aviso:** Os dados e modelos derivados destinam-se à pesquisa e desenvolvimento em IA para saúde e não substituem a avaliação clínica profissional.
+
+
+---
+
+## Interface Web — OMNUS Platform v0.1
+
+Aplicação modular local-first (React + TypeScript + Vite + Tailwind CSS) para acompanhamento de governança, fontes de dados, rastreabilidade de datasets, arquitetura e avaliação científica com proveniência explícita (`Planejado`, `Medido`, `Calculado`, `Ausente`).
+
+### Módulos
+
+- `01 CORTEX` — Infraestrutura, fronteiras de repositórios, políticas científicas e orçamento de memória GPU.
+- `02 THALAMUS` — Manifesto da PoC 0.1, inventário de fontes comerciais de saúde e distribuição de amostras JSONL.
+- `03 HIPPOCAMPUS` — Linhagem do pipeline, auditoria SHA-256 de `train_meta.json` / `val_meta.json` e inspeção de `schemas/schema_documento.json`.
+- `04 CEREBELLUM` — Resumo de `tokenizer.json`, decomposição da arquitetura `TransformerLM` e curvas de métricas importadas.
+- `05 PREFRONTAL` — Consolidação de verificações, avaliações importadas, checklist científico e exportação de relatório (`.md` / `.json`).
+
+### Comandos locais
+
+```bash
+npm install
+npm run dev        # Servidor de desenvolvimento (http://localhost:5173)
+npm run typecheck  # Verificação estrita TypeScript
+npm test           # Testes unitários (Vitest) com fixtures sintéticas
+npm run build      # Build de produção em dist/
+```
+
+Documentação complementar em [`docs/`](docs/ARCHITECTURE.md).

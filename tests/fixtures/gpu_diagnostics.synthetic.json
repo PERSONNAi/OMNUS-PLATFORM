@@ -1,0 +1,7 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "total_memory_gib": 22.49,
+  "free_memory_gib": 22.1,
+  "allocated_memory_gib": 0.0,
+  "measured_at": "2026-12-04T00:00:00Z"
+}
