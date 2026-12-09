@@ -1,0 +1,9 @@
+datatrove[io,processing]>=0.3.0
+datasets>=3.6,<5
+huggingface_hub>=0.30,<2
+tokenizers>=0.21,<0.23
+ftfy>=6.2
+fasttext-numpy2-wheel
+scikit-learn>=1.5
+numpy>=1.26
+tqdm>=4.66
