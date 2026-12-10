@@ -12,6 +12,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -109,6 +110,7 @@ def main():
     ap.add_argument("--modo", choices=list(PERFIS.keys()), default="completo")
     ap.add_argument("--work-dir", type=Path, default=Path("/mnt/nvme/omnus_20b"))
     ap.add_argument("--run-name", default="omnus_saude_1b_20b_v1")
+    ap.add_argument("--limpar-temporarios", action="store_true")
     args = ap.parse_args()
 
     perfil = PERFIS[args.modo]
@@ -179,6 +181,9 @@ def main():
         linhas_ds.append(f"- **{k}:** {v / tot_t * 100:.1f}% ({v:,} tokens, {ep} épocas)")
     linhas_ds.extend(["", "## Tokenizer", f"BPE ByteLevel {VOCAB_SIZE:,} tokens, sha `{tok_sha[:16]}`. Fertilidade: {fert}"])
     (root / "DATASHEET.md").write_text("\n".join(linhas_ds) + "\n", encoding="utf-8")
+    if args.limpar_temporarios:
+        shutil.rmtree(tokens_dir, ignore_errors=True)
+        print("🧹 [Estágio 5] Pasta 05_tokens removida para liberar disco.")
     print(f"✔ [Estágio 5] Dataset completo pronto em {root}!")
 
 

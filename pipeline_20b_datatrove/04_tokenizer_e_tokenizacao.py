@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import random
+import shutil
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -108,9 +109,13 @@ def main():
     ap.add_argument("--modo", choices=list(PERFIS.keys()), default="completo")
     ap.add_argument("--work-dir", type=Path, default=Path("/mnt/nvme/omnus_20b"))
     ap.add_argument("--run-name", default="omnus_saude_1b_20b_v1")
+    ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--limpar-temporarios", action="store_true")
     args = ap.parse_args()
 
-    perfil = PERFIS[args.modo]
+    perfil = dict(PERFIS[args.modo])
+    if args.workers > 0:
+        perfil["workers"] = args.workers
     root, pipe = resolver_dirs(args.work_dir, args.run_name)
     tok_path = treinar_tokenizer(root, pipe, perfil["tokenizer_docs"])
 
@@ -130,6 +135,9 @@ def main():
         json.dumps({"tokenizer_sha": tok_sha, "vocab": VOCAB_SIZE, "fatias": resumos}, indent=2),
         encoding="utf-8",
     )
+    if args.limpar_temporarios:
+        shutil.rmtree(pipe / "04_final", ignore_errors=True)
+        print("🧹 [Estágio 4] Pasta 04_final removida para liberar disco.")
     print("✔ [Estágio 4] Tokenização concluída!")
 
 

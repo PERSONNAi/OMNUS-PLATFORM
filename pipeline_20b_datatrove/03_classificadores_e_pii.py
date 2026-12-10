@@ -15,6 +15,7 @@ import json
 import os
 import random
 import re
+import shutil
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -220,9 +221,13 @@ def main():
     ap.add_argument("--work-dir", type=Path, default=Path("/mnt/nvme/omnus_20b"))
     ap.add_argument("--run-name", default="omnus_saude_1b_20b_v1")
     ap.add_argument("--saude-dir", type=Path, required=True)
+    ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--limpar-temporarios", action="store_true")
     args = ap.parse_args()
 
-    perfil = PERFIS[args.modo]
+    perfil = dict(PERFIS[args.modo])
+    if args.workers > 0:
+        perfil["workers"] = args.workers
     _, pipe = resolver_dirs(args.work_dir, args.run_name)
     marcador = pipe / "04_final" / "_estagio3_ok.json"
     if marcador.exists():
@@ -252,6 +257,9 @@ def main():
 
     rel = dict(fatias=dict(tot_fatias), pii=dict(tot_pii), removidos=dict(tot_rem), descontaminacao=resumo_bench)
     marcador.write_text(json.dumps(rel, indent=2, ensure_ascii=False), encoding="utf-8")
+    if args.limpar_temporarios:
+        shutil.rmtree(pipe / "02_dedup", ignore_errors=True)
+        print("🧹 [Estágio 3] Pasta 02_dedup removida para liberar disco.")
     print("✔ [Estágio 3] concluído! Resumo:", json.dumps(rel, indent=2, ensure_ascii=False))
 
 

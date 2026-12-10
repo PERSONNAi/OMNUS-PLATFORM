@@ -5,6 +5,7 @@ em disco (14 buckets × 8 hashes = 112 assinaturas, shingles de 5 palavras),
 permitindo deduplicar dezenas de milhões de documentos sem estourar a RAM.
 """
 import argparse
+import shutil
 from pathlib import Path
 
 from datatrove.executor.local import LocalPipelineExecutor
@@ -21,7 +22,7 @@ from datatrove.pipeline.writers import JsonlWriter
 from config import PERFIS, montar_fontes, resolver_dirs
 
 
-def deduplicar_fonte(fonte: dict, pipe: Path, perfil: dict):
+def deduplicar_fonte(fonte: dict, pipe: Path, perfil: dict, limpar_temp: bool = False):
     nome = fonte["nome"]
     entrada = pipe / "01_limpo" / nome
     saida = pipe / "02_dedup" / nome
@@ -103,6 +104,10 @@ def deduplicar_fonte(fonte: dict, pipe: Path, perfil: dict):
     ).run()
 
     marcador.write_text("ok", encoding="utf-8")
+    if limpar_temp:
+        shutil.rmtree(tmp_mh, ignore_errors=True)
+        shutil.rmtree(entrada, ignore_errors=True)
+        print(f"🧹 [Estágio 2] Temporários removidos para {nome} (_mh_tmp e 01_limpo).")
     print(f"✔ [Estágio 2] {nome} deduplicado com sucesso!")
 
 
@@ -112,12 +117,16 @@ def main():
     ap.add_argument("--work-dir", type=Path, default=Path("/mnt/nvme/omnus_20b"))
     ap.add_argument("--run-name", default="omnus_saude_1b_20b_v1")
     ap.add_argument("--saude-dir", type=Path, required=True)
+    ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--limpar-temporarios", action="store_true")
     args = ap.parse_args()
 
-    perfil = PERFIS[args.modo]
+    perfil = dict(PERFIS[args.modo])
+    if args.workers > 0:
+        perfil["workers"] = args.workers
     _, pipe = resolver_dirs(args.work_dir, args.run_name)
     for f in montar_fontes(args.saude_dir):
-        deduplicar_fonte(f, pipe, perfil)
+        deduplicar_fonte(f, pipe, perfil, limpar_temp=args.limpar_temporarios)
 
 
 if __name__ == "__main__":

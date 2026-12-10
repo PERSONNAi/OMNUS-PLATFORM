@@ -245,9 +245,12 @@ def main():
     ap.add_argument("--work-dir", type=Path, default=Path("/mnt/nvme/omnus_20b"))
     ap.add_argument("--run-name", default="omnus_saude_1b_20b_v1")
     ap.add_argument("--saude-dir", type=Path, required=True)
+    ap.add_argument("--workers", type=int, default=0, help="Sobrescreve o número de workers (ex: 6 na Hostinger KVM 8)")
     args = ap.parse_args()
 
-    perfil = PERFIS[args.modo]
+    perfil = dict(PERFIS[args.modo])
+    if args.workers > 0:
+        perfil["workers"] = args.workers
     _, pipe = resolver_dirs(args.work_dir, args.run_name)
     fontes = montar_fontes(args.saude_dir)
     (pipe / "00_catalogo" / "fontes.json").write_text(
