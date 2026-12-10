@@ -171,6 +171,13 @@ def preparar_entrada_local(fonte: dict, staging_dir: Path) -> Path:
     return dst
 
 
+def _adaptar_paralelo(self, data: dict, path: str, id_in_file):
+    og = str(data.get("og_full_text") or "").strip()
+    tr = str(data.get("translated_text") or "").strip()
+    txt = f"{og}\n\n{tr}".strip() if (og and tr) else (og or tr)
+    return {"text": txt, "id": str(data.get("id") or id_in_file), "metadata": {"url": data.get("url", "")}}
+
+
 def executar_fonte(fonte: dict, pipe: Path, perfil: dict):
     nome = fonte["nome"]
     cat = fonte["categoria"]
@@ -192,13 +199,20 @@ def executar_fonte(fonte: dict, pipe: Path, perfil: dict):
         ds_opts = {"split": "train"}
         if fonte.get("config"):
             ds_opts["name"] = fonte["config"]
-        text_key = fonte.get("campo") or "text"
-        reader = HuggingFaceDatasetReader(
-            dataset=fonte["repo"],
-            dataset_options=ds_opts,
-            streaming=True,
-            text_key=text_key,
-        )
+        if fonte.get("campo") is None:
+            reader = HuggingFaceDatasetReader(
+                dataset=fonte["repo"],
+                dataset_options=ds_opts,
+                streaming=True,
+                adapter=_adaptar_paralelo,
+            )
+        else:
+            reader = HuggingFaceDatasetReader(
+                dataset=fonte["repo"],
+                dataset_options=ds_opts,
+                streaming=True,
+                text_key=fonte["campo"],
+            )
 
     etapas = [reader]
     if fonte.get("licencas_ok"):

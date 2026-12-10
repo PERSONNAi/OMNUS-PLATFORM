@@ -7,3 +7,5 @@ fasttext-numpy2-wheel
 scikit-learn>=1.5
 numpy>=1.26
 tqdm>=4.66
+spacy>=3.7
+nltk>=3.8
