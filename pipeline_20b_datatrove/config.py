@@ -103,9 +103,9 @@ def montar_fontes(saude_dir: Path) -> list:
         dict(nome="wikipedia_pt", tipo="hf", repo="wikimedia/wikipedia", config="20231101.pt", campo="text",
              categoria="ref_pt", idioma="por_Latn", licenca="CC BY-SA 4.0 e GFDL", fator_coleta=1.3),
         dict(nome="fineweb2_pt", tipo="hf", repo="HuggingFaceFW/fineweb-2", config="por_Latn", campo="text",
-             categoria="web_pt", idioma="por_Latn", licenca="ODC-BY 1.0 + termos do Common Crawl", fator_coleta=2.8),
+             categoria="web_pt", idioma="por_Latn", licenca="ODC-BY 1.0 + termos do Common Crawl", fator_coleta=1.5),
         dict(nome="finepdfs_pt", tipo="hf", repo="HuggingFaceFW/finepdfs", config="por_Latn", campo="text",
-             categoria="web_pt", idioma="por_Latn", licenca="ODC-BY 1.0", fator_coleta=2.0),
+             categoria="web_pt", idioma="por_Latn", licenca="ODC-BY 1.0", fator_coleta=0.8),
         # Eixo 5: Raciocínio, Matemática & Código (12%)
         dict(nome="codeparrot_py", tipo="hf", repo="codeparrot/codeparrot-clean", config=None, campo="content",
              categoria="codigo", idioma=None, licenca="por arquivo (MIT/Apache/BSD/ISC)", fator_coleta=1.3,
