@@ -59,7 +59,7 @@ source .venv_20b/bin/activate
 pip install -q --upgrade pip
 pip install -q -r "$SCRIPT_DIR/requirements.txt"
 
-python "$SCRIPT_DIR/01_ingestao_e_filtros.py" --modo "$MODO" --work-dir "$WORK_DIR" --run-name "$RUN_NAME" --saude-dir "$SAUDE_DIR" "${EXTRA_WORKERS[@]}"
+python "$SCRIPT_DIR/01_ingestao_e_filtros.py" --modo "$MODO" --work-dir "$WORK_DIR" --run-name "$RUN_NAME" --saude-dir "$SAUDE_DIR" "${EXTRA_WORKERS[@]}" "${EXTRA_LIMPAR[@]}"
 python "$SCRIPT_DIR/02_dedup_minhash_disco.py" --modo "$MODO" --work-dir "$WORK_DIR" --run-name "$RUN_NAME" --saude-dir "$SAUDE_DIR" "${EXTRA_WORKERS[@]}" "${EXTRA_LIMPAR[@]}"
 python "$SCRIPT_DIR/03_classificadores_e_pii.py" --modo "$MODO" --work-dir "$WORK_DIR" --run-name "$RUN_NAME" --saude-dir "$SAUDE_DIR" "${EXTRA_WORKERS[@]}" "${EXTRA_LIMPAR[@]}"
 python "$SCRIPT_DIR/04_tokenizer_e_tokenizacao.py" --modo "$MODO" --work-dir "$WORK_DIR" --run-name "$RUN_NAME" "${EXTRA_WORKERS[@]}" "${EXTRA_LIMPAR[@]}"

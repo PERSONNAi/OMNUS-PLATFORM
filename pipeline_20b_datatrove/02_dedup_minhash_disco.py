@@ -94,7 +94,7 @@ def deduplicar_fonte(fonte: dict, pipe: Path, perfil: dict, limpar_temp: bool = 
             JsonlReader(str(entrada)),
             MinhashDedupFilter(
                 input_folder=str(remove_ids_dir),
-                exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "dedup_minhash")),
+                exclusion_writer=None if limpar_temp else JsonlWriter(str(pipe / "removidos" / nome / "dedup_minhash")),
             ),
             JsonlWriter(str(saida)),
         ],

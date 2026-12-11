@@ -44,6 +44,14 @@ from config import (
 
 PONTUACAO = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~«»“”‘’…–—"
 
+STOP_WORDS_PT = (
+    "de", "a", "o", "que", "e", "do", "da", "em", "um", "para", "é", "com", "não", "uma", "os", "no", "se", "na",
+    "por", "mais", "as", "dos", "como", "mas", "foi", "ao", "ele", "das", "tem", "à", "seu", "sua", "ou", "ser",
+    "quando", "muito", "há", "nos", "já", "está", "eu", "também", "só", "pelo", "pela", "até", "isso", "ela",
+    "entre", "era", "depois", "sem", "mesmo", "aos", "ter", "seus", "quem", "nas", "me", "esse", "eles", "estão",
+    "você", "tinha", "foram", "essa", "num", "nem", "suas", "meu",
+)
+
 
 def _fatiar_doc_longo(texto: str, max_chars: int = 75_000):
     if len(texto) <= max_chars:
@@ -178,7 +186,7 @@ def _adaptar_paralelo(self, data: dict, path: str, id_in_file):
     return {"text": txt, "id": str(data.get("id") or id_in_file), "metadata": {"url": data.get("url", "")}}
 
 
-def executar_fonte(fonte: dict, pipe: Path, perfil: dict):
+def executar_fonte(fonte: dict, pipe: Path, perfil: dict, limpar_temp: bool = False):
     nome = fonte["nome"]
     cat = fonte["categoria"]
     saida = pipe / "01_limpo" / nome
@@ -214,9 +222,12 @@ def executar_fonte(fonte: dict, pipe: Path, perfil: dict):
                 text_key=fonte["campo"],
             )
 
+    def _excl(sub: str):
+        return None if limpar_temp else JsonlWriter(str(pipe / "removidos" / nome / sub))
+
     etapas = [reader]
     if fonte.get("licencas_ok"):
-        etapas.append(FiltroLicencaCodigoFilter(exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "licenca"))))
+        etapas.append(FiltroLicencaCodigoFilter(exclusion_writer=_excl("licenca")))
 
     etapas.append(NormalizarEFatiarStep(nome, cat, limite_tokens_task=limite_task))
 
@@ -226,19 +237,19 @@ def executar_fonte(fonte: dict, pipe: Path, perfil: dict):
                 languages=[fonte["idioma"]],
                 language_threshold=LIMIAR_IDIOMA,
                 backend="glotlid",
-                exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "idioma")),
+                exclusion_writer=_excl("idioma"),
             )
         )
 
     if fonte.get("filtro_biomedico"):
-        etapas.append(FiltroBiomedicoEnFilter(exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "nao_biomedico"))))
+        etapas.append(FiltroBiomedicoEnFilter(exclusion_writer=_excl("nao_biomedico")))
 
     if cat == "saude_ouro_pt":
-        etapas.append(GopherSaudeFilter(exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "gopher_saude"))))
+        etapas.append(GopherSaudeFilter(exclusion_writer=_excl("gopher_saude")))
     elif cat in ("web_pt", "ref_pt"):
-        etapas.append(GopherRepetitionFilter(language="por", exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "repeticao"))))
-        etapas.append(GopherQualityFilter(language="por", exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "qualidade"))))
-        etapas.append(C4QualityFilter(filter_no_terminal_punct=False, exclusion_writer=JsonlWriter(str(pipe / "removidos" / nome / "c4"))))
+        etapas.append(GopherRepetitionFilter(language="por", exclusion_writer=_excl("repeticao")))
+        etapas.append(GopherQualityFilter(language="por", stop_words=STOP_WORDS_PT, exclusion_writer=_excl("qualidade")))
+        etapas.append(C4QualityFilter(filter_no_terminal_punct=False, exclusion_writer=_excl("c4")))
 
     etapas.append(JsonlWriter(str(saida)))
 
@@ -259,7 +270,8 @@ def main():
     ap.add_argument("--work-dir", type=Path, default=Path("/mnt/nvme/omnus_20b"))
     ap.add_argument("--run-name", default="omnus_saude_1b_20b_v1")
     ap.add_argument("--saude-dir", type=Path, required=True)
-    ap.add_argument("--workers", type=int, default=0, help="Sobrescreve o número de workers (ex: 6 na Hostinger KVM 8)")
+    ap.add_argument("--workers", type=int, default=0, help="Sobrescreve o número de workers (ex: 5 na Hostinger KVM 8)")
+    ap.add_argument("--limpar-temporarios", action="store_true", help="Não grava pasta removidos/ em disco")
     args = ap.parse_args()
 
     perfil = dict(PERFIS[args.modo])
@@ -272,7 +284,7 @@ def main():
         encoding="utf-8",
     )
     for f in fontes:
-        executar_fonte(f, pipe, perfil)
+        executar_fonte(f, pipe, perfil, limpar_temp=args.limpar_temporarios)
 
 
 if __name__ == "__main__":
